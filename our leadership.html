@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Shepherds | FGCK Kutus</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --navy: #1a2a44;
+            --light-bg: #f0f2f5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body { background-color: var(--light-bg); overflow-x: hidden; }
+
+        /* --- HEADER WITH CHURCH IMAGE --- */
+        .header-section {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(rgba(26, 42, 68, 0.85), rgba(26, 42, 68, 0.85)), 
+                        url('https://images.unsplash.com/photo-1548625361-195fe016b6df?w=1600');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            z-index: 1;
+        }
+
+        /* The White Angled Divider from your image */
+        .header-section::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: var(--light-bg);
+            clip-path: polygon(0 100%, 100% 100%, 100% 0, 50% 100%, 0 0);
+            z-index: 2;
+        }
+
+        nav {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .logo { color: var(--gold); font-weight: 700; font-size: 1.5rem; text-decoration: none; }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { color: white; text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+        .btn-contact { background: var(--gold); color: white !important; padding: 8px 20px; border-radius: 5px; }
+
+        .hero-text h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        .hero-text p { font-size: 1.2rem; opacity: 0.9; }
+
+        /* --- LEADERS SECTION --- */
+        .container { 
+            max-width: 1100px; 
+            margin: -50px auto 80px; 
+            padding: 0 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .section-title { font-size: 2rem; color: var(--navy); margin-bottom: 40px; }
+
+        .leader-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .leader-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: 0.4s;
+            text-align: left;
+        }
+
+        .leader-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+
+        .leader-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .leader-card h3 { color: var(--navy); font-size: 1.2rem; margin-bottom: 5px; }
+        .leader-card span { color: var(--gold); font-weight: 600; font-size: 0.9rem; display: block; margin-bottom: 15px; }
+        .leader-card p { font-size: 0.85rem; color: #666; line-height: 1.6; margin-bottom: 20px; }
+
+        .social-icons { display: flex; gap: 15px; }
+        .social-icons a { 
+            width: 35px; height: 35px; 
+            background: var(--navy); 
+            color: white; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .social-icons a:hover { background: var(--gold); }
+
+        /* Floating Blurred Orbs from your image */
+        .orb {
+            position: fixed;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            filter: blur(50px);
+            z-index: -1;
+            opacity: 0.4;
+        }
+        .orb-gold { background: var(--gold); top: 40%; left: -50px; }
+        .orb-navy { background: var(--navy); top: 60%; right: -50px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-gold"></div>
+    <div class="orb orb-navy"></div>
+
+    <header class="header-section">
+    <nav>
+        <a href="#" class="logo">FGCK KUTUS</a>
+        <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="our vision.html">OUR VISION</a></li>
+            <li><a href="Services.html">SERVICES</a></li>
+            <li><a href="Contacts.html">CONTACTS</a></li>
+            <li><a href="our leadership.html">OUR LEADERSHIP</a></li>
+        </ul>
+    </nav>
+        <div class="hero-text" data-aos="fade-up">
+            <h1>Our Shepherds</h1>
+            <p>Meet the dedicated leaders serving the FGCK Kutus community</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">Leadership Team</h2>
+        
+        <div class="leader-grid">
+            
+            <div class="leader-card" data-aos="fade-up">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500" alt="Pastor">
+                <h3>Rev. John Bos</h3>
+                <span>Senior Pastor</span>
+                <p>Leading the flock with wisdom and the Holy Spirit for over 15 years in ministry.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="leader-card" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500" alt="Pastor">
+                <h3>Rev. John Doe</h3>
+                <span>Associate Pastor</span>
+                <p>Dedicated to prayer and teaching the Word with clarity and power.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="leader-card" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500" alt="Pastor">
+                <h3>Simc Barick</h3>
+                <span>Associate Pastor</span>
+                <p>Leading our community outreach and local mission projects.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+
+            <div class="leader-card" data-aos="fade-up">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=500" alt="Pastor">
+                <h3>Pastor Sarah Jane</h3>
+                <span>Associate Pastor</span>
+                <p>Passionate about youth mentorship and biblical counseling.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+</body>
+</html>

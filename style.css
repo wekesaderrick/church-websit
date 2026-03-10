@@ -1,0 +1,74 @@
+/* Animated Spirit Background */
+.spirit-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #f8fafc; /* Fallback */
+    z-index: -1;
+    overflow: hidden;
+}
+
+/* Floating "Spirit" Orbs */
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: floatOrb 20s infinite alternate ease-in-out;
+}
+
+.orb-gold {
+    width: 400px;
+    height: 400px;
+    background: #d4af37;
+    top: -10%;
+    left: -10%;
+}
+
+.orb-navy {
+    width: 500px;
+    height: 500px;
+    background: #1a365d;
+    bottom: -10%;
+    right: -10%;
+    animation-duration: 25s;
+}
+
+@keyframes floatOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(100px, 50px) scale(1.1); }
+}
+
+/* Lively Hover for Cards */
+.card {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: scale(1.05) rotate(1deg);
+    box-shadow: 0 15px 35px rgba(26, 54, 93, 0.2);
+}
+
+/* Interactive Button Pulse */
+.cta-btn {
+    animation: pulseButton 2s infinite;
+}
+
+@keyframes pulseButton {
+    0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+.poster-container {
+            width: 350px; 
+            height: 700px; 
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #5d4037; /* Dark coffee-colored border */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-radius: 10px;
+            margin-left: 100px;
+        }

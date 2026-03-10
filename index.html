@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FGCK Kutus | Home</title>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* --- 1. THE DESIGN (CSS) --- */
+        :root {
+            --gold: #d4af37;
+            --navy: #1a365d;
+            --white: #ffffff;
+            --bg-light: #f4f7f6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body { background-color: var(--bg-light); overflow-x: hidden; }
+
+        /* MOVING OBJECTS: The Floating Orbs */
+        .spirit-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: moveAround 20s infinite alternate ease-in-out;
+        }
+
+        .orb-1 { width: 400px; height: 400px; background: var(--gold); top: -10%; left: -10%; }
+        .orb-2 { width: 500px; height: 500px; background: var(--navy); bottom: -10%; right: -10%; animation-delay: -5s; }
+
+        @keyframes moveAround {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(150px, 100px); }
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: rgba(26, 54, 93, 0.95);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0; z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo { color: var(--gold); font-size: 1.8rem; font-weight: bold; text-decoration: none; }
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* HERO SECTION */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=1600');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+
+        .hero-content h1 { font-size: 4rem; margin-bottom: 20px; }
+        .btn {
+            background: var(--gold);
+            padding: 15px 30px;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .btn:hover { transform: scale(1.1); background: #b8962d; }
+
+        /* SERVICE CARDS */
+        .section { padding: 80px 10%; text-align: center; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--gold);
+            transition: 0.4s;
+        }
+        .card:hover { transform: translateY(-15px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+
+        footer { background: var(--navy); color: white; padding: 40px; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div class="spirit-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <nav>
+        <a href="#" class="logo">FGCK KUTUS</a>
+        <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="our vision.html">OUR VISION</a></li>
+            <li><a href="Services.html">SERVICES</a></li>
+            <li><a href="Contacts.html">CONTACTS</a></li>
+            <li><a href="our leadership.html">OUR LEADERSHIP</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content" data-aos="zoom-in">
+            <h1>Experience God's Grace</h1>
+            <h2><marquee behavior="scroll" direction="left">WE LOVE YOU ALL</marquee></h2>
+            <p>Welcome to the Full Gospel Churches of Kenya, Kutus Town</p>
+            <br>
+            <a href="#welcome" class="btn">Join Us This Sunday</a>
+            <P>OUR LOVED REVEREND JOHN MUIRURI</P>
+        </div>
+    </header>
+
+    <section class="section" id="welcome">
+        <h2 data-aos="fade-up">A Lively Community of Faith</h2>
+        <div class="grid">
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+                <h3>Our Services</h3>
+                <p>Powerful worship and deep Bible teachings every Sunday from 9:00 AM.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <h3>Our Vision</h3>
+                <p>To be a strong, caring fellowship transformed to impact the community.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="300">
+                <h3>Our Youth</h3>
+                <p>Empowering the next generation with spiritual and social growth.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 FGCK Kutus Town. Impacting Generations.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Start the scroll animations
+        AOS.init({
+            duration: 1000,
+            once: false,
+        });
+
+        // Mouse interaction for the orbs (makes them move when you move the mouse)
+        document.addEventListener('mousemove', (e) => {
+            const orb1 = document.querySelector('.orb-1');
+            const orb2 = document.querySelector('.orb-2');
+            let x = e.clientX / 50;
+            let y = e.clientY / 50;
+
+            orb1.style.transform = `translate(${x}px, ${y}px)`;
+            orb2.style.transform = `translate(${-x}px, ${-y}px)`;
+        });
+    </script>
+</body>
+</html>
